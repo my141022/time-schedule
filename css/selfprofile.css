@@ -1,0 +1,21 @@
+.left-panel {
+    /* flex: 3; */
+    width: 300px;
+    background-color: var(--main-color); /* 左側のパネルの背景色 */
+    margin-left: auto;
+  }
+
+  
+  .right-panel {
+    /* flex: 3; */
+    width: 300px;
+    background-color: var(--main-color); /* 右側のパネルの背景色 */
+    margin-right: auto;
+  }
+
+  @media (max-width: 610px) {
+    .content {
+        border-left: none;
+        border-right: none;
+    }
+}

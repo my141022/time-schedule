@@ -1,0 +1,44 @@
+<?php
+
+require 'vendor/autoload.php';
+
+use Square\SquareClient;
+use Square\Environment;
+use Square\Exceptions\ApiException;
+
+$client = new SquareClient([
+    'accessToken' => getenv('SQUARE_ACCESS_TOKEN'),
+    'environment' => Environment::SANDBOX,
+]);
+
+$amount_money = new \Square\Models\Money();
+$amount_money->setAmount(1000);
+$amount_money->setCurrency('USD');
+
+$app_fee_money = new \Square\Models\Money();
+$app_fee_money->setAmount(10);
+$app_fee_money->setCurrency('USD');
+
+$body = new \Square\Models\CreatePaymentRequest(
+    'ccof:GaJGNaZa8x4OgDJn4GB',//source_id
+    '7b0f3ec5-086a-4871-8f13-3c81b3875218',//idempotency_key
+    $amount_money
+);
+$body->setAppFeeMoney($app_fee_money);
+$body->setAutocomplete(true);
+$body->setCustomerId('W92WH6P11H4Z77CTET0RNTGFW8');
+$body->setLocationId('L88917AVBK2S5');
+$body->setReferenceId('123456');
+$body->setNote('Brief description');
+
+$api_response = $client->getPaymentsApi()->createPayment($body);
+
+if ($api_response->isSuccess()) {
+    $result = $api_response->getResult();
+    echo json_encode($result);
+} else {
+    $errors = $api_response->getErrors();
+    echo json_encode($errors);
+}
+
+?>

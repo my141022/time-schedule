@@ -1,0 +1,55 @@
+body{
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+#content4{
+    background-color: #fff;
+    padding-bottom: 100px;
+}
+
+
+.coincell{
+    height: var(--coincellheight);
+    border-bottom: 0.2px solid #333;
+    background-color: deepskyblue;
+}
+
+.shop{
+    width: var(--shopwidth);
+    height: var(--shopheight);
+    margin: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    background-color: var(--main-color);
+    border: black solid 1px;
+    box-shadow: none;
+}
+
+.coinmark{
+    height:var(--coinmarkheight);
+    margin-left: 10px;
+    stroke-width: 1%;
+}
+
+.coinname{
+    color: black;
+    /* margin-left: 20px; */
+    margin-left: 20px;
+    font-size: var(--profilenamefontsize);  
+    font-weight: 400;
+    
+
+}
+
+.coinprice{
+    color: black;
+    margin-left: auto;
+    margin-right: 30px;
+    font-weight: 400;
+    font-size: var(--profilenamefontsize);  
+    
+
+}

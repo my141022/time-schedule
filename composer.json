@@ -1,0 +1,7 @@
+{
+  "require": {
+      "square/square": "^36.0",
+      "google/apiclient": "^2.10",
+    "firebase/php-jwt": "^6.10"
+  }
+}

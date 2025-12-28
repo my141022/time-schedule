@@ -1,0 +1,426 @@
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.topview{
+    display: flex;
+    height: var(--topviewheight);
+    /* border-bottom: 0.2px solid #444; */
+    align-items: right;
+    vertical-align: center;
+}
+
+.topbutton {
+    margin-left: auto;
+    height: 100%;
+    width: auto;
+    border: none;
+    background-color: var(--main-color);
+    cursor: pointer;
+    color: black;
+    align-items: center;
+    border-radius: 15px;
+    font-size: var(--profilenamefontsize);
+    
+  }
+
+  .topbutton:nth-child(3){
+    margin-left: 10px;
+  }
+
+  .topbutton img {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+    max-width: 40px; /* 画像の最大幅を設定 */
+    fill: black;
+    
+  }
+
+
+  .header{
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-bottom: 0.2px solid #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* 縦方向に並べる */
+    padding-top: 50px;
+    margin-bottom: 50px;
+    background-color: #ffffff;
+    z-index: 100;
+  }
+
+
+
+#profile-image-header{
+    margin-top: 80px;
+    margin-bottom: 10px;
+    width: var(--profileimageheaderwidth);
+    height: var(--profileimageheaderwidth);
+    border-radius: var(--profileimageheadercornerradius);
+    background-color: #bebeba;
+}
+
+#profile-name-header{
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+  color: black;
+  vertical-align: top; 
+  white-space: nowrap; /* テキストの折り返しを禁止 */
+  overflow: hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  font-size: var(--profileheaderfontsize);
+    
+}
+
+
+#profile-text-header{
+  width: 55%;
+  height: auto;
+  margin-bottom: 100px;
+  color: black;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  text-align: center;
+
+  
+  /* background-color: red; */
+    
+}
+
+#profile-follower-header{
+  width: auto;
+  margin-left: 50px;
+  margin-bottom: 20px;
+  margin-top: 30px;
+  color: #a8a8a8;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  /* background-color: red; */
+    
+}
+
+#profile-member-header{
+  width: auto;
+  margin-left: 20px;
+  margin-bottom: 10px;
+  margin-top: 30px;
+  color: #a8a8a8;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  /*  */
+  font-weight: lighter;
+  /* background-color: red; */
+    
+}
+
+
+#profile-image-header2{
+  margin-top: 80px;
+  margin-bottom: 10px;
+  width: var(--profileimageheaderwidth);
+  height: var(--profileimageheaderwidth);
+  border-radius: var(--profileimageheadercornerradius);
+  background-color: #bebeba;
+  box-sizing: border-box;
+}
+
+#profile-name-header2{
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+  color: black;
+  vertical-align: top; 
+  white-space: nowrap; /* テキストの折り返しを禁止 */
+  overflow: hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  font-size: var(--profileheaderfontsize);
+}
+
+
+#profile-text-header2{
+  width: 55%;
+  height: auto;
+  margin-bottom: 100px;
+  color: black;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  text-align: center;
+    
+}
+
+#profile-follower-header2{
+  width: 85%;
+  margin-left: 50px;
+  margin-bottom: 20px;
+  margin-top: 30px;
+  color: #a8a8a8;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  /*  */
+  font-weight: lighter;
+  /* display: inline; */
+  /* background-color: red; */
+    
+}
+
+
+.edit_share{
+  /* width: calc( + 200px);; */
+  flex: 1;
+  color: var(--main-color);
+  margin-left: 20px;
+  text-align: center;
+  border-radius: var(--headerborderradius);
+  /* border: solid 0.1px #bebeba; */
+  padding: 5px 10px;
+  background-color: #76b8ff;
+  font-size: var(--headerfontsize);
+  
+}
+
+.edit_share:hover{
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+
+.edit_share_content{
+  display: flex;
+  position: absolute;
+  align-items: center;
+  width: 40%;
+  height: 50px;
+  right: 20px; /* 上端からの距離 */
+  top: var(--editsharetop); 
+}
+
+
+
+.follow_owner{
+  /* width: calc( + 200px);; */
+  flex: 1;
+  color: var(--main-color);
+  margin-left: 20px;
+  text-align: center;
+  border-radius: var(--headerborderradius);
+  padding: 5px var(--followownerpadding);
+  background-color: #ffffff;
+  font-size: var(--profilenamefontsize);
+  
+}
+
+.follow_owner:hover{
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+
+.follow_owner_content{
+  display: flex;
+  position: absolute;
+  align-items: center;
+  width: 70%;
+  height: 50px;
+  right: 20px; /* 上端からの距離 */
+  top: 10px; /* 左端からの距離 */
+}
+
+
+.tabbar{
+  display: flex;
+  height: 50px;
+  z-index: 1000;
+  width: calc(100% + 1px);
+}
+
+.tabbarelement{
+  background-color: var(--main-color);
+  flex: 1;
+  border: 0;
+  font-weight: 600;
+  font-size: var(--headerfontsize);
+  padding: 0;
+  /*  */
+}
+
+.tabbarelement2{
+  background-color: var(--main-color);
+  flex: 1;
+  border: 0;
+  font-size: var(--profilenamefontsize);
+  font-weight: 600;
+  padding: 0;
+}
+
+.tabbarelement:last-child{
+  margin-right: 1px;
+}
+
+.tabbarelement2:last-child{
+  margin-right: 1px;
+}
+
+.hidden{
+  display: none;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* .cell1{
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+} */
+
+/* .cell2{
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+} */
+
+.video{
+  width: 100%; 
+  margin-bottom: 10px;
+  /* margin-left: 10%; */
+  /* margin-right: auto; */
+  /* border-radius: 5%; */
+}
+
+.works{
+  width: var(--workswidth); 
+  margin-left: var(--worksmarginleft);
+  margin-right: auto;
+  border-radius: 5%;
+  margin-bottom: 10px;
+}
+
+
+.video:hover{
+  opacity: 0.75;
+}
+
+.works:hover{
+  opacity: 0.75;
+}
+
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.page-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #afafaf;
+  margin: 0 5px;
+  transition: background-color 0.3s ease;
+}
+
+.page-indicator.active {
+  background-color: #ffffff; /* アクティブなページの色 */
+}
+
+
+#homedata {
+  overflow-y: auto;
+  max-height: 50%;
+  overflow-x: hidden;
+}
+
+#hometable{
+  margin: 0;
+}
+
+#replytable{
+  margin: 0;
+}
+
+.bottom{
+  display: flex;
+  width: 100%;
+  height: var(--bottomheight);
+}
+
+.comment{
+  height: var(--bottomitemheight);
+  width:var(--bottomitemheight);
+  margin-left: var(--bottommarginleft);
+  color: #afafaf;
+  z-index: 2;
+}
+
+.heart{
+  height: var(--bottomitemheight);
+  margin-left: 20px;
+  color: #afafaf;
+  z-index: 2;
+}
+
+.bottomnum{
+  height: var(--bottomitemheight);
+  font-size: var(--bottomfontsize);
+  font-weight: lighter;
+  margin-left: 10px;
+  color: #afafaf;
+  margin-top: var(--bottommargintop);
+  
+}
+
+.comment:hover{
+  opacity: 0.75;
+}
+
+.heart:hover{
+  opacity: 0.75;
+}
+
+.coinimg{
+  margin-left: auto;
+  height: var(--cointextheight);
+  margin-right: 5px;
+}
+
+.cointextwithcheck{
+  height: var(--cointextheight);
+  color: black;
+  margin-right: 5px;
+  font-size: var(--profilenamefontsize);
+  
+  margin-top: var(--cointextmargintop);
+}
+
+.cointextnocheck{
+  height: var(--cointextheight);
+  color: black;
+  margin-right: 20px;
+  font-size: var(--profilenamefontsize);
+  
+  margin-top: var(--cointextmargintop);
+}
+
+.cointextfree{
+  margin-left: auto;
+  height: 20px;
+  color: black;
+  margin-right: 20px;
+  font-size: var(--profilenamefontsize);
+  
+}
+
+.checkimg{
+  height: 20px;
+  margin-right: 20px;
+}

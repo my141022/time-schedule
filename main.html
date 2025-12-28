@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Auto</title>
+  <meta name="description" content="オーダーメイドの事務処理効率Webアプリ">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+  <!-- <script src="https://js.stripe.com/v3/" async></script> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+  <link rel="stylesheet" href="css/all.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/purchase.css">
+  <link rel="stylesheet" href="css/post.css">
+  <link rel="stylesheet" href="css/selfprofile.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1456828224522897"
+     crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+  <form class="hidden" id="myForm" method="post" action="https://oshikatsu.tech/square.php">
+    <input type="hidden" id="owneruid" name="owneruid">
+    <input type="hidden" id="memberuid" name="memberuid">
+    <input type="hidden" id="lebel" name="lebel">
+    <input type="hidden" id="money" name="money">
+    <input type="hidden" id="name" name="name">
+    <input type="hidden" id="auth" name="auth">
+    <input type="hidden" id="db" name="db">
+  </form>
+
+  <div id="overlay_SignIn" class="overlay3 hidden">
+    <img class="backvideo" src="./img/times2.svg" alt="戻る" onclick="backfromsignin()">
+
+
+    <div id="signIncontainer" class="signIncontainer">
+      <h2>新規登録</h2>
+      <!-- <button id="googleSignInButton">
+        <img src="../img/google-logo.png" alt="Google Logo" width="24" height="24" onclick="signInWithGoogle()" />
+        Googleで登録
+      </button> -->
+      <!-- <button class="gsi-material-button backgroud_black" onclick="signInWithTwitter()">
+        <div class="gsi-material-button-state"></div>
+        <div class="gsi-material-button-content-wrapper">
+          <div class="gsi-material-button-icon">
+            <img src="../img/logo-white.png" alt="" style="height: 20px; width:18px;">
+          </div>
+          <span class="gsi-material-button-contents">Xで登録</span>
+          <span style="display: none;">Xで登録</span>
+        </div>
+      </button> -->
+
+      <button class="gsi-material-button" onclick="signInWithGoogle()">
+        <div class="gsi-material-button-state"></div>
+        <div class="gsi-material-button-content-wrapper">
+          <div class="gsi-material-button-icon">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" style="display: block;">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+              <path fill="none" d="M0 0h48v48H0z"></path>
+            </svg>
+          </div>
+          <span class="gsi-material-button-contents">Googleで登録</span>
+          <span style="display: none;">Googleで登録</span>
+        </div>
+      </button>
+      <form id="signInForm">
+        <div id="signinerror1" class="signinerror1 hidden" style="color: red;"></div>
+        <div class="form-group">
+          <label class="formlabel" for="email">メールアドレス</label>
+          <input type="email" id="signinemail" name="email" placeholder="メールアドレスを入力" required>
+        </div>
+        <div id="signinerror2" class="signinerror2 hidden" style="color: red;"></div>
+        <div class="form-group">
+          <label class="formlabel" for="password">パスワード</label>
+          <input type="password" id="signinpassword" name="password" placeholder="パスワードを入力" required>
+        </div>
+        <button id="signinbutton" class="signinbutton">サインイン</button>
+      </form>
+      <p>既にアカウントをお持ちの方は<span id="gologin" class="gologin">こちら</span></p>
+      <!-- <a href="">こちら</a> -->
+    </div>
+
+    <div id="logIncontainer" class="logIncontainer hidden">
+      <div class="backSignin" id="backSignin">&lt; サインイン</div>
+      <h2>ログイン</h2>
+      <button class="gsi-material-button backgroud_black" onclick="signInWithTwitter()">
+        <div class="gsi-material-button-state"></div>
+        <div class="gsi-material-button-content-wrapper">
+          <div class="gsi-material-button-icon">
+            <img src="../img/logo-white.png" alt="" style="height: 20px; width:18px;">
+          </div>
+          <span class="gsi-material-button-contents">Xでログイン</span>
+          <span style="display: none;">Xでログイン</span>
+        </div>
+      </button>
+
+      <button class="gsi-material-button" onclick="signInWithGoogle()">
+        <div class="gsi-material-button-state"></div>
+        <div class="gsi-material-button-content-wrapper">
+          <div class="gsi-material-button-icon">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" style="display: block;">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+              <path fill="none" d="M0 0h48v48H0z"></path>
+            </svg>
+          </div>
+          <span class="gsi-material-button-contents">Googleでログイン</span>
+          <span style="display: none;">Googleでログイン</span>
+        </div>
+      </button>
+      <form id="logInForm">
+        <div id="loginerror1" class="signinerror1 hidden" style="color: red;"></div>
+        <div class="form-group">
+          <label class="formlabel" for="email">メールアドレス</label>
+          <input type="email" id="loginemail" name="email" placeholder="メールアドレスを入力" required>
+        </div>
+        <div id="loginerror2" class="signinerror2 hidden" style="color: red;"></div>
+        <div class="form-group">
+          <label class="formlabel" for="password">パスワード</label>
+          <input type="password" id="loginpassword" name="password" placeholder="パスワードを入力" required>
+        </div>
+        <button id="loginbutton" class="signinbutton">ログイン</button>
+      </form>
+    </div>
+
+    <div id="EULAcontainer" class="EULAcontainer hidden">
+      <div class="EULAtitle">利用規約</div>
+      <div class="EULAcontent">
+        利用規約<br>この利用規約（以下，「本規約」といいます。）は，identity（以下，「当方」といいます。）がこのウェブサイト上で提供するサービス（以下，「本サービス」といいます。）の利用条件を定めるものです。登録ユーザーの皆さま（以下，「ユーザー」といいます。）には，本規約に従って，本サービスをご利用いただきます。<br><br>第1条（適用）<br>1.本規約は，ユーザーと当方との間の本サービスの利用に関わる一切の関係に適用されるものとします。<br>2.当方は本サービスに関し，本規約のほか，ご利用にあたってのルール等，各種の定め（以下，「個別規定」といいます。）をすることがあります。これら個別規定はその名称のいかんに関わらず，本規約の一部を構成するものとします。<br>3.本規約の規定が前条の個別規定の規定と矛盾する場合には，個別規定において特段の定めなき限り，個別規定の規定が優先されるものとします。<br><br>第2条（利用登録）<br>1.本サービスにおいては，登録希望者が本規約に同意の上，当方の定める方法によって利用登録することで利用登録が完了するものとします。<br>2.当方は，利用登録の申請者に以下の事由があると判断した場合，利用登録の申請を承認しないことがあり，その理由については一切の開示義務を負わないものとします。<br>&nbsp;&nbsp;2-1利用登録の申請に際して虚偽の事項を届け出た場合<br>&nbsp;&nbsp;2-2本規約に違反したことがある者からの申請である場合<br>&nbsp;&nbsp;その他，当方が利用登録を相当でないと判断した場合<br><br>第3条（ユーザーIDおよびパスワードの管理）<br>1.ユーザーは，自己の責任において，本サービスのユーザーIDおよびパスワードを適切に管理するものとします。<br>2.ユーザーは，いかなる場合にも，ユーザーIDおよびパスワードを第三者に譲渡または貸与し，もしくは第三者と共用することはできません。当方は，ユーザーIDとパスワードの組み合わせが登録情報と一致してログインされた場合には，そのユーザーIDを登録しているユーザー自身による利用とみなします。<br>3.ユーザーID及びパスワードが第三者によって使用されたことによって生じた損害は，当方に故意又は重大な過失がある場合を除き，当方は一切の責任を負わないものとします。<br><br>第4条（アプリ内通貨および売上）<br>1.本サービスにはcoinというアプリ内通貨を用意し、これを用いることでアプリ内の情報や権利を購入できるものとします。<br>2.アプリ内通貨はアプリやサイト、によって金額が違うことがあります。またアプリ内通貨の価格は変更されることがあります。その差額によって生まれる損益などに対しては当方は一切の責任を負わないものとします。<br>3.本サービスにおいてユーザーは他のユーザーから会員登録の期間や情報を提供することでアプリ内通貨を用いて購入されることがあります。そのアプリ内通貨の価格の90%を円として購入されたユーザーの売上と換算することとします。(例.1000coin購入された場合、900円分が売上)<br>4.201円以上の売り上げがあるユーザーは本サービス内にある銀行振込申請を行うことによって銀行に振り込まれるものとします。手数料は200円とし、1000円の振込申請を行った場合、800円が振り込まれるものとします。<br><br>第5条（禁止事項）<br>ユーザーは，本サービスの利用にあたり，以下の行為をしてはなりません。<br>1.法令または公序良俗に違反する行為<br>2.犯罪行為に関連する行為3.当方，本サービスの他のユーザー，または第三者のサーバーまたはネットワークの機能を破壊したり，妨害したりする行為<br>4.当方のサービスの運営を妨害するおそれのある行為<br>5.他のユーザーに関する個人情報等を収集または蓄積する行為<br>6.不正アクセスをし，またはこれを試みる行為<br>7.他のユーザーに成りすます行為<br>8.当方のサービスに関連して，反社会的勢力に対して直接または間接に利益を供与する行為<br>9.当方，本サービスの他のユーザーまたは第三者の知的財産権，肖像権，プライバシー，名誉その他の権利または利益を侵害する行為<br>10.以下の表現を含み，または含むと当方が判断する内容を本サービス上に投稿し，または送信する行為<br>&nbsp;&nbsp;10-1.過度に暴力的な表現<br>&nbsp;&nbsp;10-2.露骨な性的表現<br>&nbsp;&nbsp;10-3.人種，国籍，信条，性別，社会的身分，門地等による差別につながる表現<br>&nbsp;&nbsp;10-4.自殺，自傷行為，薬物乱用を誘引または助長する表現<br>&nbsp;&nbsp;10-5.その他反社会的な内容を含み他人に不快感を与える表現<br>11.以下を目的とし，または目的とすると当方が判断する行為<br>&nbsp;&nbsp;11-1.当方の認めたもの以外の勧誘や詐欺などの営業<br>&nbsp;&nbsp;11-2.性行為やわいせつな行為を目的とする行為<br>&nbsp;&nbsp;11-3.面識のない異性との出会いや交際を目的とする行為<br>&nbsp;&nbsp;11-4.他のユーザーに対する嫌がらせや誹謗中傷を目的とする行為<br>&nbsp;&nbsp;11-5.当方，本サービスの他のユーザー，または第三者に不利益，損害または不快感を与えることを目的とする行為<br>&nbsp;&nbsp;11-6.その他本サービスが予定している利用目的と異なる目的で本サービスを利用する行為<br>12.宗教活動または宗教団体への勧誘行為<br>13.その他，当方が不適切と判断する行為<br><br>第6条（本サービスの提供の停止等）<br>1.当方は，以下のいずれかの事由があると判断した場合，ユーザーに事前に通知することなく本サービスの全部または一部の提供を停止または中断することができるものとします。<br>&nbsp;&nbsp;1-1.本サービスにかかるコンピュータシステムの保守点検または更新を行う場合<br>&nbsp;&nbsp;1-2.地震，落雷，火災，停電または天災などの不可抗力により，本サービスの提供が困難となった場合<br>&nbsp;&nbsp;1-3.コンピュータまたは通信回線等が事故により停止した場合<br>&nbsp;&nbsp;1-4.その他，当方が本サービスの提供が困難と判断した場合<br>2.当方は，本サービスの提供の停止または中断により，ユーザーまたは第三者が被ったいかなる不利益または損害についても，一切の責任を負わないものとします。<br><br>第7条（著作権）<br>1.ユーザーは，自ら著作権等の必要な知的財産権を有するか，または必要な権利者の許諾を得た文章，画像や映像等の情報に関してのみ，本サービスを利用し，投稿ないしアップロードすることができるものとします。<br>2.ユーザーが本サービスを利用して投稿ないしアップロードした文章，画像，映像等の著作権については，当該ユーザーその他既存の権利者に留保されるものとします。ただし，当方は，本サービスを利用して投稿ないしアップロードされた文章，画像，映像等について，本サービスの改良，品質の向上，または不備の是正等ならびに本サービスの周知宣伝等に必要な範囲で利用できるものとし，ユーザーは，この利用に関して，著作者人格権を行使しないものとします。<br>3.前項本文の定めるものを除き，本サービスおよび本サービスに関連する一切の情報についての著作権およびその他の知的財産権はすべて当方または当方にその利用を許諾した権利者に帰属し，ユーザーは無断で複製，譲渡，貸与，翻訳，改変，転載，公衆送信（送信可能化を含みます。），伝送，配布，出版，営業使用等をしてはならないものとします。<br><br>第8条（利用制限および登録抹消）<br>1.当方は，ユーザーが以下のいずれかに該当する場合には，事前の通知なく，投稿データを削除し，ユーザーに対して本サービスの全部もしくは一部の利用を制限しまたはユーザーとしての登録を抹消することができるものとします。<br>&nbsp;&nbsp;1-1.本規約のいずれかの条項に違反した場合<br>&nbsp;&nbsp;1-2登録事項に虚偽の事実があることが判明した場合<br>&nbsp;&nbsp;1-3.料金等の支払債務の不履行があった場合<br>&nbsp;&nbsp;1-4.当方からの連絡に対し，一定期間返答がない場合<br>&nbsp;&nbsp;1-5.本サービスについて，最終の利用から一定期間利用がない場合<br>&nbsp;&nbsp;1-6.その他，当方が本サービスの利用を適当でないと判断した場合<br>2.前項各号のいずれかに該当した場合，ユーザーは，当然に当方に対する一切の債務について期限の利益を失い，その時点において負担する一切の債務を直ちに一括して弁済しなければなりません。<br>3.当方は，本条に基づき当方が行った行為によりユーザーに生じた損害について，一切の責任を負いません。<br><br>第9条（退会）<br>ユーザーは，当方の定める退会手続により，本サービスから退会できるものとします。<br><br>第10条（保証の否認および免責事項）<br>1.当方は，本サービスに事実上または法律上の瑕疵（安全性，信頼性，正確性，完全性，有効性，特定の目的への適合性，セキュリティなどに関する欠陥，エラーやバグ，権利侵害などを含みます。）がないことを明示的にも黙示的にも保証しておりません。<br>2.当方は，本サービスに起因してユーザーに生じたあらゆる損害について、当方の故意又は重過失による場合を除き、一切の責任を負いません。ただし，本サービスに関する当方とユーザーとの間の契約（本規約を含みます。）が消費者契約法に定める消費者契約となる場合，この免責規定は適用されません。<br>3.前項ただし書に定める場合であっても，当方は，当方の過失（重過失を除きます。）による債務不履行または不法行為によりユーザーに生じた損害のうち特別な事情から生じた損害（当方またはユーザーが損害発生につき予見し，または予見し得た場合を含みます。）について一切の責任を負いません。また，当方の過失（重過失を除きます。）による債務不履行または不法行為によりユーザーに生じた損害の賠償は，そのユーザーの損害額を上限とします。<br>4.当方は，本サービスに関して，ユーザーと他のユーザーまたは第三者との間において生じた取引，連絡または紛争等について一切責任を負いません。<br><br>第11条（サービス内容の変更等）<br>当方は，ユーザーへの事前の告知をもって、本サービスの内容を変更、追加または廃止することがあり、ユーザーはこれを承諾するものとします。<br><br>第12条（利用規約の変更）<br><br>1.当方は以下の場合には、ユーザーの個別の同意を要せず、本規約を変更することができるものとします。<br>&nbsp;&nbsp;1-1本規約の変更がユーザーの一般の利益に適合するとき。<br>&nbsp;&nbsp;1-2本規約の変更が本サービス利用契約の目的に反せず、かつ、変更の必要性、変更後の内容の相当性その他の変更に係る事情に照らして合理的なものであるとき。<br>2.当方はユーザーに対し、前項による本規約の変更にあたり、事前に、本規約を変更する旨及び変更後の本規約の内容並びにその効力発生時期を通知します。<br><br>第13条（個人情報の取扱い）<br>当方は，本サービスの利用によって取得する個人情報については，当方「プライバシーポリシー」に従い適切に取り扱うものとします。<br><br>第14条（通知または連絡）<br>ユーザーと当方との間の通知または連絡は，当方の定める方法によって行うものとします。当方は,ユーザーから,当方が別途定める方式に従った変更届け出がない限り,現在登録されている連絡先が有効なものとみなして当該連絡先へ通知または連絡を行い,これらは,発信時にユーザーへ到達したものとみなします。<br><br>第15条（権利義務の譲渡の禁止）ユーザーは，当方の書面による事前の承諾なく，利用契約上の地位または本規約に基づく権利もしくは義務を第三者に譲渡し，または担保に供することはできません。<br><br>第16条（準拠法・裁判管轄）<br>1.本規約の解釈にあたっては，日本法を準拠法とします。<br>2.本サービスに関して紛争が生じた場合には，当方の本店所在地を管轄する裁判所を専属的合意管轄とします。
+      </div>
+      <div class="EULAbuttons">
+        <button id="EULdisAagree" class="EULAButton disagree">同意しない</button>
+        <button id="EULAagree" class="EULAButton agree">同意する</button>
+      </div>
+    </div>
+
+    <div id="mailsendcontainer" class="mailsendcontainer hidden">
+      <div class="mailsendmessage">メールが送信されました。</div>
+      <div class="mailsendsub-message">届くまでに数分かかることがあります。以下のボタンからメールを再送信することができます。再送信をすると前のメールは無効となります。</div>
+      <div class="mailsendbutton-container">
+        <button id="resend-button" class="resend-button">再送信</button>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div id="detailcontainer" class="multiple-choice hidden">
+    <button id="deletebutton" class="deletebutton">削除する</button>
+  </div>
+
+  <div id="detailcontainer2" class="multiple-choice hidden">
+    <button id="deletebutton2" class="deletebutton">報告する</button>
+    <button id="deletebutton3" class="deletebutton">ブロックする</button>
+  </div>
+
+  <div id="overlay_post1-1" class="overlay hidden">
+    <!-- <div id="overlay-content1-1" class="overlay-content hidden"> -->
+    <div id="post1" class="post hidden">
+      <div class="posttopview">
+        <div class="posttitle">ポスト</div>
+        <img id="cancelbutton1" class="cancelbutton" src="img/times.svg">
+      </div>
+      <div class="firsttext">内容</div>
+      <div class="flexview">
+        <div id="leftview" class="leftview">
+          <textarea id="textarea1" class="text-field" placeholder="テキストを入力"></textarea>
+          <div class="firsttext">公開</div>
+          <div class="radioContainer">
+            <label class="custom-radio" for="option1">
+              <input type="radio" id="option1" name="options1-1" value="general">
+              <div class="custom-radio-label">一般公開</div>
+            </label>
+            <label class="custom-radio" for="option2">
+              <input type="radio" id="option2" name="options1-1" value="member">
+              <div class="custom-radio-label">会員限定</div>
+            </label>
+          </div>
+
+          <div class="firsttext">視聴者</div>
+          <div class="detailtext">成人向けコンテンツである場合、アプリなどでは公開されなくなり、子供向けには表示されなくなります。</div>
+          <div class="radioContainer">
+            <input type="radio" id="option3" name="options1-2" value="canapp">
+            <label for="option3">はい、成人向けコンテンツです</label><br>
+            <input type="radio" id="option4" name="options1-2" value="cannotapp">
+            <label for="option4">いいえ、成人向けコンテンツではありません</label><br>
+          </div>
+        </div>
+        <div id="rightview" class="rightview">
+          <div id="drop-area1" class="drop-area">
+            <div class="postscroll-view" id="scroll-view1" style="display: none;"></div>
+            <div id="selectfilecontent1">
+              <div class="dragText">写真、動画を投稿する場合はここに<br>ドロップ</div>
+              <div id="file-name1" class="file-name"></div>
+              <input type="file" id="file-input1" style="display: none;" multiple>
+              <button id="file-button1" class="file-button">ファイルを選択</button>
+            </div>
+            <div class="errormessage" id="errormessage1"></div>
+          </div>
+        </div>
+      </div>
+      <button id="post-button1" class="postbutton" onclick="handleButtonClick(this)">投稿</button>
+    </div>
+    <!-- </div> -->
+  </div>
+
+  <div id="overlay_post1-2" class="overlay hidden">
+    <!-- <div id="overlay-content1-2" class="overlay-content hidden"> -->
+    <div id="post2" class="post hidden">
+      <div class="posttopview">
+        <div class="posttitle">動画</div>
+        <img id="cancelbutton2" class="cancelbutton" src="img/times.svg">
+      </div>
+      <div class="firsttext">内容(任意)</div>
+      <div class="flexview">
+        <div id="leftview2" class="leftview">
+          <textarea id="textarea2-1" class="text-field" placeholder="タイトルを入力"></textarea>
+          <div class="firsttext">詳細(任意)</div>
+          <textarea id="textarea2-2" class="text-field" placeholder="動画の内容を入力"></textarea>
+          <div class="firsttext">公開</div>
+          <div class="radioContainer">
+            <input type="radio" id="options5" name="options2-1" value="general">
+            <label for="options5">　一般公開</label><br>
+            <input type="radio" id="options6" name="options2-1" value="member">
+            <label for="options6">　会員限定</label><br>
+          </div>
+          <div class="firsttext">視聴者</div>
+          <div class="detailtext">成人向けコンテンツである場合、アプリなどでは公開されなくなり、子供向けには表示されなくなります。</div>
+          <div class="radioContainer">
+            <input type="radio" id="options7" name="options2-2" value="canapp">
+            <label for="options7">はい、成人向けコンテンツです</label><br>
+            <input type="radio" id="options8" name="options2-2" value="cannotapp">
+            <label for="options8">いいえ、成人向けコンテンツではありません</label><br>
+          </div>
+          <div class="firsttext">コイン</div>
+          <form id="numericForm2" class="radioContainer">
+            <label for="numericInput">購入に必要なコインを入力してください:　</label>
+            <input type="text" id="numericInput2" name="numericInput" value="0">
+            <p id="error-message" style="color: red; display: none;">数値のみを入力してください。</p>
+          </form>
+        </div>
+
+        <div class="rightview">
+          <div id="thumbnail-area2" class="thumbnail-area">
+            <div class="postscroll-view" id="scroll-view2-1" style="display: none;"></div>
+            <div id="selectfilecontent2-1">
+              <div class="dragText">サムネイルをここにドロップ<br>または</div>
+              <div id="file-name2-1" class="file-name"></div>
+              <input type="file" id="file-input2-1" style="display: none;">
+              <button id="file-button2-1" class="file-button">ファイルを選択</button>
+            </div>
+            <div class="errormessage" id="errormessage2"></div>
+          </div>
+
+          <div id="drop-area2" class="drop-area">
+            <div class="postscroll-view" id="scroll-view2-2" style="display: none;"></div>
+            <div id="selectfilecontent2-2">
+              <div class="dragText">動画をここにドロップ<br>または</div>
+              <div id="file-name2-2" class="file-name"></div>
+              <input type="file" id="file-input2-2" style="display: none;">
+              <button id="file-button2-2" class="file-button">ファイルを選択</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <button id="post-button2" class="postbutton" onclick="handleButtonClick2(this)">投稿</button>
+      <!-- </div> -->
+    </div>
+  </div>
+
+  <div id="overlay_post1-3" class="overlay hidden">
+    <div id="post3" class="post hidden">
+      <div class="posttopview">
+        <div class="posttitle">作品</div>
+        <img id="cancelbutton3" class="cancelbutton" src="img/times.svg">
+      </div>
+      <div class="firsttext">内容(任意)</div>
+      <div class="flexview">
+        <div id="leftview3" class="leftview">
+          <textarea id="textarea3-1" class="text-field" placeholder="タイトルを入力"></textarea>
+          <div class="firsttext">詳細(任意)</div>
+          <textarea id="textarea3-2" class="text-field" placeholder="動画の内容を入力"></textarea>
+          <div class="firsttext">公開</div>
+          <div class="radioContainer">
+            <input type="radio" id="options9" name="options3-1" value="general">
+            <label for="options9">　一般公開</label><br>
+            <input type="radio" id="options10" name="options3-1" value="member">
+            <label for="options10">　会員限定</label><br>
+          </div>
+          <div class="firsttext">視聴者</div>
+          <div class="detailtext">成人向けコンテンツである場合、アプリなどでは公開されなくなり、子供向けには表示されなくなります。</div>
+          <div class="radioContainer">
+            <input type="radio" id="options11" name="options3-2" value="canapp">
+            <label for="options11">はい、成人向けコンテンツです</label><br>
+            <input type="radio" id="options12" name="options3-2" value="cannotapp">
+            <label for="options12">いいえ、成人向けコンテンツではありません</label><br>
+          </div>
+          <div class="firsttext">追加する方向</div>
+          <div class="radioContainer">
+            <input type="radio" id="options13" name="options3-3" value="lefttoright">
+            <label for="options13">右に追加</label><br>
+            <input type="radio" id="options14" name="options3-3" value="righttoleft">
+            <label for="options14">左に追加</label><br>
+            <input type="radio" id="options15" name="options3-3" value="uptodown">
+            <label for="options15">下に追加</label><br>
+          </div>
+          <div class="firsttext">コイン</div>
+          <form id="numericForm3" class="radioContainer">
+            <label for="numericInput">購入に必要なコインを入力してください:　</label>
+            <input type="text" id="numericInput3" name="numericInput" value="0">
+            <p id="error-message" style="color: red; display: none;">数値のみを入力してください。</p>
+          </form>
+        </div>
+
+        <div class="rightview">
+          <div id="thumbnail-area3" class="thumbnail-area2">
+            <div class="postscroll-view" id="scroll-view3-1" style="display: none;"></div>
+            <div id="selectfilecontent3-1">
+              <div class="dragText">サムネイルをここにドロップ<br>または</div>
+              <div id="file-name3-1" class="file-name"></div>
+              <input type="file" id="file-input3-1" style="display: none;">
+              <button id="file-button3-1" class="file-button">ファイルを選択</button>
+            </div>
+            <div class="errormessage" id="errormessage3"></div>
+          </div>
+
+          <div id="drop-area3" class="drop-area">
+            <div class="postscroll-view" id="scroll-view3-2" style="display: none;"></div>
+            <div id="selectfilecontent3-2">
+              <div class="dragText">写真をここにドロップ<br>または</div>
+              <div id="file-name3-2" class="file-name"></div>
+              <input type="file" id="file-input3-2" style="display: none;" multiple>
+              <button id="file-button3-2" class="file-button">ファイルを選択</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <button id="post-button2" class="postbutton" onclick="handleButtonClick4(this)">投稿</button>
+      <!-- </div> -->
+    </div>
+  </div>
+
+  <div id="overlay_post1-4" class="overlay hidden">
+    <!-- <div id="overlay-content1-4" class="overlay-content hidden"> -->
+    <div id="post4" class="post hidden"></div>
+    <!-- </div> -->
+  </div>
+
+  <div id="overlay_profile1-1" class="overlay hidden">
+    <div id="membership" class="membership hidden">
+      <div class="membershiptopview">
+        <div class="membershiptitle">メンバーシップ</div>
+        <img id="cancelbutton5" class="cancelbutton" src="img/times.svg">
+      </div>
+      <div id="membershiptopimg" class="membershiptopimg">
+        <img id="membershipprofile" class="membershipprofile" src='../img/person-fill.svg' alt="">
+        <div id="membershiptopname" class="membershiptopname"></div>
+        <div id="membershiptoptext" class="membershiptoptext">このアカウントのメンバーシップになります</div>
+      </div>
+      <div id="membershipname" class="firsttext"></div>
+      <div id="membershipdetail" class="membershipdetail">成人向けコンテンツである場合、アプリなどでは公開されなくなり、子供向けには表示されなくなります。</div>
+      <div id="membershipname2" class="firsttext2">Tier</div>
+      <div class="tiercontainer">
+        <div class="square selected" id="square1">
+          <div class="label">Tier1</div>
+          <div id="squareamout1" class="amount">$100</div>
+        </div>
+        <div class="square" id="square2">
+          <div class="label">Tier2</div>
+          <div id="squareamout2" class="amount">$200</div>
+        </div>
+        <div class="square" id="square3">
+          <div class="label">Tier3</div>
+          <div id="squareamout3" class="amount">$300</div>
+        </div>
+      </div>
+      <button id="membershipbutton" class="membershipbutton">メンバーになる</button>
+      <div id="membershipdetail2" class="membershipdetail">ステータス : 未会員</div>
+      <div id="membershipdetail4" class="membershipdetail">
+        <pre>
+Tier1:通常の会員
+Tier2:Tier1+有料コンテンツ50%引き
+Tier3:Tier1+有料コンテンツ100%引き
+</pre>
+        クリエイターによって変更される場合があります。
+      </div>
+      <div id="membershipname5" class="firsttext2">利用規約</div>
+      <div id="membershipdetail5" class="membershipdetail">このサブスクリプションに加入することで、<a href="">利用規約</a>と<a
+          href="">プライバシーポリシー</a>に同意したものとします</div>
+      <div id="membershipname6" class="firsttext2">注意事項</div>
+      <div id="membershipdetail6" class="membershipdetail">
+        アプリ内のサブスクリプションとは別のものであり、両者で登録すると後に登録した方で会員期間が上書きされ、両者とも登録されます。アップグレードをする場合、残りの会員期間の分だけ独自の計算方法によって返金が行われます。</div>
+      <div id="membershipname7" class="firsttext2">解約方法</div>
+      <div id="membershipdetail7" class="membershipdetail">
+        ホームのサブスクリプション→登録中のユーザをタップ→自動更新を停止するを選択。または登録したメールアドレスに送られた請求書支払い確認メールから「登録カード管理画面」をクリック→カード情報を削除。後者の場合、自動で支払いは行われないものの、請求書のみ送られてくる場合があります。</div>
+
+      <!-- <div id="membershipname3" class="firsttext2">解約方法</div>
+        <div id="membershipdetail3" class="membershipdetail">追加で記入</div> -->
+    </div>
+  </div>
+
+  <div id="overlay_profile1-2" class="overlay hidden">
+    <div id="edit" class="membership hidden">
+      <div id="cropper-container" class="hidden">
+        <div>
+          <div id="cropconbuttontainer">
+            <button id="cropButton">キャンセル</button>
+            <button id="cropButton2">決定</button>
+          </div>
+        </div>
+        <img id="image" src="" alt="">
+      </div>
+
+      <div id="hiddencontainer1">
+        <div class="membershiptopview">
+          <img id="cancelbutton6" class="cancelbutton2" src="img/times.svg">
+          <div class="membershiptitle">編集</div>
+          <button id="editsave" class="editsave" onclick="handleButtonClick5(this)">保存</button>
+        </div>
+        <div class="errormessage" id="errormessage4"></div>
+        <img id="editprofileimg" class="editprofileimg" src='../img/person-fill.svg' alt="">
+        <div id="editname" class="firsttext">名前</div>
+        <textarea id="editnamefield" class="editnamefield" placeholder="名前を入力"></textarea>
+        <div id="editwhatiam" class="firsttext">自己紹介</div>
+        <textarea id="editwhatiamfield" class="editwhatiamfield" placeholder="テキストを入力"></textarea>
+        <div id="editmembersetting" class="firsttext">会員設定</div>
+        <div id="editmemberdetail1" class="firsttext3">Tier1</div>
+        <textarea id="editmembertier1" class="editnamefield2" placeholder="金額を入力"></textarea><div class="cointext">円</div>
+        <div id="editmemberdetail2" class="firsttext3">Tier2</div>
+        <textarea id="editmembertier2" class="editnamefield2" placeholder="金額を入力"></textarea><div class="cointext">円</div>
+        <div id="editmemberdetail3" class="firsttext3">Tier3</div>
+        <textarea id="editmembertier3" class="editnamefield2" placeholder="金額を入力"></textarea><div class="cointext">円</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay_video" class="overlay2 hidden">
+    <video id="videoplayer" controls class="videoclass hidden"></video>
+    <img class="backvideo" src="./img/times2.svg" alt="戻る" onclick="backfromvideo()">
+  </div>
+
+  <div id="overlay_works" class="overlay2 hidden">
+    <div id="worksscroll" controls class="hidden">
+    </div>
+    <img class="backvideo" src="./img/times2.svg" alt="戻る" onclick="backfromworks()">
+  </div>
+
+  <div id="overlay_confarm" class="overlay3 hidden">
+    <div id="confarmcontainer" class="confarmcontainer">
+      <div id="comfarmtitle" class="comfarmtitle">サブスクリプションをダウングレードします。次の自動更新から金額が変更されます。</div>
+      <div class="confarmbuttomcontainer" style="display: flex;">
+        <div id="confarmbutton1" class="confarmbutton">キャンセル</div>
+        <div id="confarmbutton2" class="confarmbutton">ダウングレード</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay_confarm2" class="overlay3 hidden">
+    <div id="confarmcontainer2" class="confarmcontainer">
+      <div id="comfarmtitle2" class="comfarmtitle">サブスクリプションの自動更新を停止します。</div>
+      <div class="confarmbuttomcontainer" style="display: flex;">
+        <div id="confarmbutton3" class="confarmbutton">戻る</div>
+        <div id="confarmbutton4" class="confarmbutton">停止する</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay_confarm3" class="overlay3 hidden">
+    <div id="confarmcontainer3" class="confarmcontainer3">
+      <div id="comfarmflex3" class="comfarmflex3">
+        <img class="comfarmthumbnail3" src="img/3.png" alt="" id="comfarmthumbnail3">
+        <div id="comfarmtitle3" class="comfarmtitle3">タイトルタイトルタイトルタイトル</div>
+      </div>
+      <div id="comfarmdetail3-1" class="comfarmdetail3-1 comfarmdetail3">購入に必要なコイン : 50coin</div>
+      <div id="comfarmdetail3-2" class="comfarmdetail3-2 comfarmdetail3">保有コイン : 1000coin</div>
+      <div id="comfarmdetail3-3" class="comfarmdetail3-3 comfarmdetail3">100coin足りません</div>
+      <div class="confarmbuttomcontainer" style="display: flex;">
+        <div id="confarmbutton5" class="confarmbutton">戻る</div>
+        <div id="confarmbutton6" class="confarmbutton">購入する</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay_confarm4" class="overlay3 hidden">
+    <div id="confarmcontainer4" class="confarmcontainer4">
+      <div id="comfarmflex4" class="comfarmflex3">
+        <img class="comfarmthumbnail4" src="img/3.png" alt="" id="comfarmthumbnail4">
+        <div id="comfarmtitle4" class="comfarmtitle4">タイトルタイトルタイトルタイトル</div>
+      </div>
+      <div id="comfarmdetail4-1" class="comfarmdetail4-1 comfarmdetail4">購入に必要なコイン : 50coin</div>
+      <div id="comfarmdetail4-2" class="comfarmdetail4-2 comfarmdetail4">保有コイン : 1000coin</div>
+      <div id="comfarmdetail4-3" class="comfarmdetail4-3 comfarmdetail4 hidden">100coin足りません</div>
+      <div class="confarmbuttomcontainer" style="display: flex;">
+        <div id="confarmbutton7" class="confarmbutton">戻る</div>
+        <div id="confarmbutton8" class="confarmbutton">購入する</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="top-bar" class="top-bar hidden">
+    <img id="open-nav-btn" class="open-nav-btn" src='./img/person-fill.svg' alt="lines Icon" onclick="toggleNav()">
+  </div>
+
+  <img id="floating-btn" class="floating-btn hidden" src="img/plus.svg" alt="lines Icon" onclick="toggleNav2()">
+
+  <div id="overlay_tosidenav" class="overlay4 hidden">
+  </div>
+
+  <div id="overlay_tosidenav2" class="overlay4 hidden">
+  </div>
+
+  <div id="bottom-bar" class="bottom-bar hidden">
+    <button class="" onclick="showContent('content1')"><img src="img/home.svg" alt="Home Icon"></button>
+    <button class="" onclick="showContent('content2')"><img src="img/search.svg" alt="Search Icon"></button>
+    <button class="" onclick="showContent('content3')"><img src="img/asset.svg" alt="List Icon"></button>
+    <button class="" onclick="showContent('content4')"><img src="img/cart.svg" alt="Purchase Icon"></button>
+  </div>
+
+  <div class="side-nav hidden" id="sideNav" style="left: -500px;">
+    <div id="left-panel-mobile" class="left-panel-mobile">
+      <img id="sideprofileimage" class="sideprofileimage" src='./img/person-fill.svg'>
+      <div id="sidename" class="sidename"></div>
+      <div id="sidefollow" class="sidefollow">フォロワー</div>
+      <div id="sidecoin" class="sidecoin">コイン</div>
+      <!-- <div id="sideprofit" class="sideprofit">売上</div> -->
+      <!-- <div class="fixed"> -->
+        <ul id="sideul2" class="sideul2">
+          <!-- <li><button class="mainbutton2" onclick="showContent('content1'); toggleNav();"><img class="sideimage" src="img/home.svg"
+                alt="Home Icon">ホーム</button></li>
+          <li><button class="mainbutton2" onclick="showContent('content2'); toggleNav();"><img class="sideimage" src="img/search.svg"
+                alt="Search Icon">検索</button></li>
+          <li><button class="mainbutton2" onclick="showContent('content3'); toggleNav();"><img class="sideimage" src="img/asset.svg"
+                alt="List Icon">一覧</button></li>
+          <li><button class="mainbutton2" onclick="showContent('content4'); toggleNav();"><img class="sideimage" src="img/cart.svg"
+                alt="Purchase Icon">購入</button></li> -->
+          <li><button class="mainbutton2" onclick="showContent('content5'); toggleNav();"><img class="sideimage" src="img/person.svg"
+                alt="profile"><div class="mainbuttonright">プロフィール</div></button></li>
+          <li><button class="mainbutton2" onclick="showContent('content9'); toggleNav();"><img class="sideimage" src="img/coin.svg"
+            alt="Purchase Icon">コイン</button></li>
+          <li><button class="mainbutton2" onclick="showContent('content10'); toggleNav();"><img class="sideimage" src="img/card.svg"
+            alt="Purchase Icon">売上</button></li>
+          <li><button class="mainbutton2" onclick="showContent('content8'); toggleNav();"><img class="sideimage" src="img/membership.svg"
+                alt="Subscription"><div class="mainbuttonright">サブスクリプション</div></button></li>
+          <li><button id="showsignin2" class="mainbutton2" onclick="toggleNav()"><img class="sideimage" src="img/key.svg" alt="Sign in"><div class="mainbuttonright">サインイン</div></button></li>
+          <!-- <li><a class="identitylink" href="https://apps.apple.com/jp/app/identity/id6471334894"><button class="mainbutton2"><img class="sideimage" src="img/identity.png" alt="Sign in"><div class="mainbuttonright">iOSアプリ</div></button></a></li> -->
+        </ul>
+      <!-- </div> -->
+    </div>
+  </div>
+
+  <!-- <div class="side-nav2 hidden" id="sideNav2" style="left: 601px;">
+    <div id="right-panel-mobile" class="right-panel">
+        <ul class="sideul">
+          <li><button class="mainbutton2" onclick="showPostContent('1')"><img class="sideimage" src="img/post.svg"
+                alt="Home Icon">ポスト</button></li>
+          <li><button class="mainbutton2" onclick="showPostContent('2')"><img class="sideimage" src="img/post_video.svg"
+                alt="Search Icon">動画</button></li>
+          <li><button class="mainbutton2" onclick="showPostContent('3')"><img class="sideimage" src="img/post_works.svg"
+                alt="List Icon">作品</button></li>
+        </ul>
+      </div>
+  </div> -->
+
+  <div id="ajustment" class="ajustment hidden"></div>
+  <div class="container">
+    <div id="left-panel" class="left-panel">
+      <div class="fixed" id="fixed">
+        <ul id="sideul" class="sideul">
+          <!-- <li><button class="mainbutton" onclick="showContent('content1')"><img src="img/home.svg"
+                alt="Home Icon">ホーム</button></li>
+          <li><button class="mainbutton" onclick="showContent('content2')"><img src="img/search.svg"
+                alt="Search Icon">検索</button></li>
+          <li><button class="mainbutton" onclick="showContent('content3')"><img src="img/asset.svg"
+                alt="List Icon">一覧</button></li>
+          <li><button class="mainbutton" onclick="showContent('content4')"><img src="img/cart.svg"
+                alt="Purchase Icon">購入</button></li>
+          <li><button class="mainbutton" onclick="showContent('content5')"><img src="img/person.svg"
+                alt="profile">プロフィール</button></li>
+          <li><button class="mainbutton" onclick="showContent('content9')"><img class="sideimage" src="img/coin.svg"
+            alt="Purchase Icon">コイン</button></li>
+           -->
+          <li><button class="mainbutton" onclick="showContent('content10')"><img class="sideimage" src="img/gear.svg"
+            alt="API">API</button></li>
+          <li><button class="mainbutton" onclick="showContent('content8')"><img src="img/membership.svg"
+                alt="Subscription">サブスクリプション</button></li>
+          <li><button id="showsignin" class="mainbutton"><img src="img/key.svg" alt="Sign in">サインイン</button></li>
+          <!-- <li><a class="identitylink" href="https://apps.apple.com/jp/app/identity/id6471334894"><button class="mainbutton"><img src="img/identity.png" alt="Sign in">iOSアプリ</button></a></li> -->
+        </ul>
+      </div>
+    </div>
+
+    <div id="content1" class="content">
+      <div class="nodata" id="nohome">申し込みがなされていないか、現在作成中です。</div>
+      <div id="hometable">
+      </div>
+      <div id="spinner" class="spinner"></div>
+      <div class="extra-scroll"></div>
+    </div>
+
+    <div id="content2" class="content hidden">
+    </div>
+
+    <div id="content3" class="content hidden">
+      <div class="nodata" id="nofollow">フォローしている人がいません</div>
+    </div>
+
+    <div id="content4" class="content hidden">
+      <div id="content4top" class="topview2 hidden">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left3">
+      </div>
+    </div>
+
+    <div id="content5" class="content hidden">
+    </div>
+
+    <div id="content6" class="content hidden">
+    </div>
+
+    <div id="content7" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left">
+      </div>
+      <div id="replytable"></div>
+    </div>
+
+    <div id="content8" class="content hidden">
+      <div class="nodata hidden" id="nosubscription">サブスクリプションはしていません</div>
+      <div id="spinner2" class="spinner"></div>
+    </div>
+
+    <div id="content9" class="content hidden">
+      <div class="topcell">
+        <div class="topcelltext">コイン　</div>
+        <img class="topcellimg" src="/img/coin.svg" alt="">
+        <div id="cointoptext" class="topcelltext">0</div>
+      </div>
+      <div id="normalcell1" class="normalcell">履歴</div>
+    </div>
+
+    <div id="content10" class="content hidden">
+      <div class="topcell">
+        <div id="profittoptext" class="topcelltext">売上 0円</div>
+      </div>
+      <div id="normalcell2" class="normalcell">履歴</div>
+      <div id="normalcell3" class="normalcell">振込申請</div>
+      <div id="normalcell4" class="normalcell">振込申請履歴</div>
+    </div>
+
+    <div id="content11" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left4">
+      </div>
+      <div class="nodata" id="nohistory">履歴はありません</div>
+    </div>
+
+    <div id="content12" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left5">
+      </div>
+      <div class="nodata" id="nohistory2">履歴はありません</div>
+    </div>
+
+    <div id="content13" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left6">
+      </div>
+      <div class="requestcontainer">
+        <h2>口座情報</h2>
+        <form id="transferForm">
+          <div class="form-group2">
+            <label for="bankName">銀行名</label>
+            <select class="validate-select dynamic-width" name="bankName" required>
+              <option value="">選択する...</option>
+              <option value="三菱UFJ銀行">三菱UFJ銀行</option>
+              <option value="みずほ銀行">みずほ銀行</option>
+              <option value="りそな銀行">りそな銀行</option>
+              <option value="埼玉りそな銀行">埼玉りそな銀行</option>
+              <option value="三井住友銀行">三井住友銀行</option>
+              <option value="PayPay銀行">PayPay銀行</option>
+              <option value="楽天銀行">楽天銀行</option>
+              <option value="ゆうちょ銀行">ゆうちょ銀行</option>
+              <!-- Add more options as needed -->
+            </select>
+            <div id="bankNameError" class="error-message hidden">銀行名を選択してください。</div>
+          </div>
+          <div class="form-group2">
+            <label for="bankType">口座種別</label>
+            <select class="validate-select dynamic-width" name="bankType" required>
+              <option value="">選択する...</option>
+              <option value="普通預金">普通預金</option>
+              <option value="当座預金">当座預金</option>
+              <option value="貯蓄預金">貯蓄預金</option>
+              <!-- Add more options as needed -->
+            </select>
+            <div id="bankTypeError" class="error-message hidden">口座種別を選択してください。</div>
+          </div>
+          <div class="form-group2">
+            <label for="branchCode">支店コード</label>
+            <input id="branchCode" type="number" class="validate-input" name="branchCode" required placeholder="例)123(数字3桁)">
+            <div id="branchCodeError" class="error-message hidden">支店コードを正しく入力してください (数字3桁)。</div>
+          </div>
+          <div class="form-group2">
+            <label for="accountNumber">口座番号</label>
+            <input id="accountNumber" type="number" class="validate-input" name="accountNumber" required placeholder="例)1234567(数字7桁)">
+            <div id="accountNumberError" class="error-message hidden">口座番号を正しく入力してください (数字7桁)。</div>
+          </div>
+          <div id="detailback" class="bankdetail">※口座番号が7桁未満の場合は先頭に0をつけてください</div>
+          <div class="form-group2">
+            <label for="accountHolderSei">口座名義(セイ)</label>
+            <input type="text" class="validate-input" name="accountHolderSei" required placeholder="例)ヤマダ">
+            <div id="accountHolderSeiError" class="error-message hidden">口座名義(セイ)を入力してください。</div>
+          </div>
+          <div class="form-group2">
+            <label for="accountHolderMei">口座名義(メイ)</label>
+            <input type="text" class="validate-input" name="accountHolderMei" required placeholder="例)タロウ">
+            <div id="accountHolderMeiError" class="error-message hidden">口座名義(メイ)を入力してください。</div>
+          </div>
+          <button type="submit">送信する</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="content14" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left7">
+      </div>
+      <div class="requestcontainer">
+        <h2>振込申請</h2>
+        <form id="transferForm2">
+          <div class="form-group2">
+            <label for="branchCode">売上金額</label>
+            <input id="profittextinput" type="text" class="validate-input shiro" name="branchCode" disabled>
+          </div>          
+          <div class="form-group2">
+            <label for="accountNumber">振込申請金額</label>
+            <input id="accountNumberInput" type="text" class="validate-input shiro" name="accountNumber" required placeholder="例)1000">
+            <div id="accountNumberError14" class="error-message hidden">振込申請金額を正しく入力してください (数値のみ)</div>
+          </div>
+          <div id="detailback2" class="bankdetail">※振込申請金額は201円から売上金額以下の範囲でで申込可能です。</div>
+          <div class="form-group2">
+            <label for="accountHolderSei">手数料</label>
+            <input type="text" class="validate-input shiro" name="accountHolderSei" required value="200" disabled>
+          </div>
+          <div class="form-group2">
+            <label for="accountHolderMei">振込金額</label>
+            <input id="profittotal" type="text" class="validate-input shiro" name="accountHolderMei" required  disabled>
+          </div>
+          <button type="submit">送信する</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="content15" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left8">
+      </div>
+      <div class="confirm-container">
+        <h2 class="confirm-title">決定内容の確認</h2>
+        <div class="confirm-detail">
+          <div class="bankdetail">振込内容</div>
+          <div class="confirm-cell">
+            <span class="confirm-label">振込申請金額:</span>
+            <span id="confirm-request-amount" class="confirm-value">¥90,000</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">手数料:</span>
+            <span id="confirm-fee" class="confirm-value">200</span> <!-- 固定の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">振込金額:</span>
+            <span id="confirm-transfer-amount" class="confirm-value">¥89,800</span> <!-- 仮の値 -->
+          </div>
+          <div class="bankdetail">振込先</div>
+          <div class="confirm-cell">
+            <span class="confirm-label">銀行:</span>
+            <span id="confirm-bank" class="confirm-value">Example Bank</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座種別:</span>
+            <span id="confirm-account-type" class="confirm-value">普通預金</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">支店コード:</span>
+            <span id="confirm-branch-code" class="confirm-value">1234</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座番号:</span>
+            <span id="confirm-account-number" class="confirm-value">12345678</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座名義(セイ):</span>
+            <span id="confirm-account-name-sei" class="confirm-value">山田太郎</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座名義(メイ):</span>
+            <span id="confirm-account-name-mei" class="confirm-value">Yamada Taro</span> <!-- 仮の値 -->
+          </div>
+        </div>
+        <div class="confirm-button-container">
+          <button id="confirm-button" class="confirm-button">申請する</button>
+        </div>
+      </div>
+    </div>
+    
+
+    <div id="content16" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left9">
+      </div>
+      <div class="nodata" id="nohistory3">履歴はありません</div>
+    </div>
+
+    <div id="content17" class="content hidden">
+      <div class="topview2">
+        <img src="img/arrow-left.svg" class="arrow-left" id="arrow-left17">
+      </div>
+      <div class="confirm-container">
+        <h2 class="confirm-title">申請履歴</h2>
+        <div class="confirm-detail">
+          <div class="bankdetail">振込内容</div>
+          <div class="confirm-cell">
+            <span class="confirm-label">振込申請金額:</span>
+            <span id="confirm-request-amount2" class="confirm-value">¥90,000</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">手数料:</span>
+            <span id="confirm-fee2" class="confirm-value">200</span> <!-- 固定の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">振込金額:</span>
+            <span id="confirm-transfer-amount2" class="confirm-value">¥89,800</span> <!-- 仮の値 -->
+          </div>
+          <div class="bankdetail">振込先</div>
+          <div class="confirm-cell">
+            <span class="confirm-label">銀行:</span>
+            <span id="confirm-bank2" class="confirm-value">Example Bank</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座種別:</span>
+            <span id="confirm-account-type2" class="confirm-value">普通預金</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">支店コード:</span>
+            <span id="confirm-branch-code2" class="confirm-value">1234</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座番号:</span>
+            <span id="confirm-account-number2" class="confirm-value">12345678</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座名義(セイ):</span>
+            <span id="confirm-account-name-sei2" class="confirm-value">山田太郎</span> <!-- 仮の値 -->
+          </div>
+          <div class="confirm-cell">
+            <span class="confirm-label">口座名義(メイ):</span>
+            <span id="confirm-account-name-mei2" class="confirm-value">Yamada Taro</span> <!-- 仮の値 -->
+          </div>
+        </div>
+        <!-- <div class="confirm-button-container">
+          <button id="confirm-button2" class="confirm-button">キャンセルする</button>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- <div id="right-panel" class="right-panel">
+      <div class="fixed" id="fixed">
+        <ul class="sideul">
+          <li><button class="mainbutton" onclick="showPostContent('1')"><img src="img/post.svg"
+                alt="Home Icon">ポスト</button></li>
+          <li><button class="mainbutton" onclick="showPostContent('2')"><img src="img/post_video.svg"
+                alt="Search Icon">動画</button></li>
+          <li><button class="mainbutton" onclick="showPostContent('3')"><img src="img/post_works.svg"
+                alt="List Icon">作品</button></li>
+        </ul>
+      </div>
+      </div> -->
+  </div>
+
+  <div id="ajustment2" class="ajustment2 hidden"></div>
+  <script type="module" src="js/utils.js"></script>
+  <script type="module" src="js/all.js"></script>
+  <!-- <script type="module" src="js/post.js"></script> -->
+  <!-- <script type="module" src="js/reply.js"></script> -->
+  <!-- <script type="module" src="js/profile.js"></script> -->
+  <script type="module" src="js/main.js"></script>
+  <!-- <script type="module" src="js/summary.js"></script> -->
+  <script type="module" src="js/signin.js"></script>
+  <!-- <script type="module" src="js/setting.js"></script> -->
+
+
+</body>
+
+</html>

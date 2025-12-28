@@ -1,0 +1,11 @@
+{
+  "applinks": {
+       "apps": [],
+        "details": [
+           {
+               "appID":"MMAD67DB8S. com.SmallCommunity.identity",
+               "paths":["/identity-smallcommunity/*"]
+           }
+         ]
+    }
+}

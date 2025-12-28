@@ -1,0 +1,1550 @@
+:root {
+    --main-color: #fff; 
+    --profileimagewidth: 50px;
+    --notificationimagewidth: 30px;
+    --notificationimageborderradius: 15px;
+    --profileimageborderradius: 25px;
+    --profileimagemarginleft: 25px;
+    --profilenamefontsize: 16px;
+    --profilenamefontsizesmaler: 14px;
+    --profilenamefontsizelarge: 18px;
+    --profilenamefontsizemarge: 30px;
+    --profilenamefontsizesmall: 12px;
+    --content3height: auto;
+    --headerfontsize: 16px;
+    --detailtext:14px;
+    --detailtext2:14px;
+    --pisttextmarginleft: 100px;
+    --bottomheight: 30px;
+    --bottomitemheight: 25px;
+    --bottomfontsize: 16px;
+    --bottommarginleft: 20px;
+    --bottommargintop: 3px;
+    --detailimageheight: 30px;
+    --detailimagewidth: 60px;
+    --detailmarginright: 20px;
+    --workswidth: 80%;
+    --worksmarginleft: 10%;
+    --profileimageheaderwidth: 100px;
+    --profileimageheadercornerradius: 50px;
+    --profileheaderfontsize: 20px;
+    --editsharewidth: 20px;
+    --editshareheight: 20px;
+    --editsharetop: 10px;
+    --followownerpadding: 5px;
+    --topviewheight: 50px;
+    --headerborderradius: 20px;
+    --coincellheight:140px;
+    --shopheight:80px;
+    --shopwidth:70%;
+    --coinmarkheight:60px;
+    --membershipwidth:550px;
+    --membershipheight:650px;
+    --membershipborderradius:10px;
+    --topfontsize:20px;
+    --membershiptopviewheight:50px;
+    --membershipprofilewidth:80px;
+    --membershipprofilecornerradius:40px;
+    --membershiptopimgheight:250px;
+    --squareheight:100px;
+    --squarewidth:120px;
+    --membershipbuttonheight:30px;
+    --membershipbuttonwidth:130px;
+    --editprofileimgwidth:100px;
+    --editprofileimgborderradius:50px;
+    --editnamefieldheight:1.5em;
+    --profilechatimgwidth:40px;
+    --profilechatimgborderradius:20px;
+    --chatcontentheight:170px;
+    --chatpostwidth:100px;
+    --chatpostheight:35px;
+    --signincontainerwidth:600px;
+    --signincontainerheight:650px;
+    --logincontainerheight:650px;
+    --signininputwidth:350px;
+    --signininputheight:40px;
+    --loginpaddingbottom:80px;
+    --EULAcontainerwidth:500px;
+    --EULAtitlefontsize:24px;
+    --EULAcontentwidth:400px;
+    --EULAcontentheight:450px;
+    --EULAButtonwidth:150px;
+    --EULAButtonheight:50px;
+    --EULAButtonmargin:0px;
+    --EULAButtonmargin2:10px;
+    --EULAfontsize:18px;
+    --mailsendcontainerwidth:300px;
+    --mailsendcontainerheight:370;
+    --mailsendmessagefontsize:24px;
+    --resend-button:18px;
+    --serchinputheight:30px;
+    --serchinputborderradius:15px;
+    --multiple-choicewidth:130px;
+    --deletebuttonheight:30px;
+    --cointextheight:20px;
+    --cointextmargintop:1px;
+    --confarmwidth: 310px;
+    --confarmheight: 200px;
+    --confarmwidth2: 480px;
+    --confarmheight2: 350px;
+    --confarmheight4: 440px;
+    --confarmtitlemargin: 30px 20px 0px 20px;
+    --confarmbuttonheight: 40px;
+    --confarmbuttonpadding: 15px;
+    --confarmthumbnail3width:200px;
+    --confarmthumbnail4width:140px;
+    --confarmtitle4width:180px;
+    --comfarmtitle3margin:30px 30px 0px 0px;;
+    --comfarmtitle4margin:30px 30px 0px 0px;;
+    --opennav: 40px;
+    --pcborder: 0.4px solid rgb(158, 153, 153);
+    --pcborderradius: 10px;
+    --pcbackgroundcolor: #fff;
+    --pcbackgroundcolor2: #dedede;
+    --pccolor: #000;
+  }
+  
+
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+
+.hidden {
+    display: none;
+  }
+
+.background-linear {
+  background: linear-gradient(to right, #5fe4ff, #7ba2fe);
+}
+
+.notification-image{
+  margin-top: 25px;
+  width: var(--notificationimagewidth);
+  height: var(--notificationimagewidth);
+  border-radius: var(--notificationimageborderradius);
+  background-color: #bebeba;
+  color: black;
+  display: inline-block;
+  margin-left: 70px;
+}
+
+.notification-text{
+  width: 75%;
+  margin-left: 70px;
+  margin-bottom: 30px;
+  display: inline-block;
+  color: black;
+  white-space: pre-line; /* 改行を反映する */
+  font-size: var(--profilenamefontsize);
+  /* background-color: aqua; */
+}
+
+
+.profile-image{
+
+  margin-top: 25px;
+  margin-left: var(--profileimagemarginleft);
+  width: var(--profileimagewidth);
+  height: var(--profileimagewidth);
+  border-radius: var(--profileimageborderradius);
+  background-color: #bebeba;
+  color: black;
+  display: inline-block;
+}
+
+.detail-image{
+  position:absolute;
+  top: 0px;
+  right: var(--detailmarginright);
+  /* width: var(--detailimagewidth); */
+  width: auto;
+  height: var(--detailimageheight);
+  /* background-color: #7abbf9;
+  padding: 2px 5px;
+  border-radius: 10px;
+  width: auto; */
+}
+
+.detail-image:hover{
+  cursor: pointer;
+  opacity: 0.7px;
+}
+
+
+.profile-name{
+  width: 60%;
+  margin-top: 40px;
+  margin-left: 25px;
+  margin-bottom: 20px;
+  font-size: var(--profilenamefontsize);
+  font-weight: 500;
+  display: inline-block;
+  vertical-align: top; /* 中央揃えに配置 */
+  white-space: nowrap; /* テキストの折り返しを禁止 */
+  overflow: hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+}
+
+.superchat-name-coin-container{
+  width: 60%;
+  margin-top: 20px;
+  margin-left: 15px;
+  /* margin-bottom: 20px; */
+  font-size: var(--profilenamefontsize);
+  font-weight: 500;
+  display: inline-block;
+  vertical-align: top; /* 中央揃えに配置 */
+  white-space: nowrap; /* テキストの折り返しを禁止 */
+  overflow: hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  height: var(--profileimagewidth);
+}
+
+.superchat-name{
+  display: inline-block;
+  vertical-align: top; /* 中央揃えに配置 */
+  white-space: nowrap; /* テキストの折り返しを禁止 */
+  overflow: hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  height: calc(var(--profileimagewidth)/2);
+}
+
+.superchat-coin-container{
+  display: flex;
+  height: calc(var(--profileimagewidth)/2);
+  align-items: center;
+}
+
+.superchat-coin-img{
+  /* height: var(--profilenamefontsize); */
+  /* height: 1rem; */
+  height: calc(var(--profileimagewidth)/2.5);
+}
+
+.superchat-coin-text{
+  /* height: var(--profilenamefontsize); */
+  margin-bottom: 3px;
+  margin-left: 3px;
+}
+
+.superchat-text{
+  width: 75%;
+  margin-left: calc(var(--profileimagemarginleft) + var(--profileimagewidth) + 15px);
+  /* margin-bottom: 20px; */
+  font-size: var(--profilenamefontsize);
+  /* display: inline-block; */
+  white-space: pre-line; /* 改行を反映する */
+  font-weight: normal;
+}
+
+.color-white{
+  color: white;
+}
+
+.posttext{
+  width: 75%;
+  margin-left: var(--pisttextmarginleft);
+  margin-bottom: 30px;
+  font-size: var(--profilenamefontsize);
+  /* display: inline-block; */
+  white-space: pre-line; /* 改行を反映する */
+  /* font-weight: lighter; */
+  
+  /* background-color: aqua; */
+}
+
+.whatiam{
+  width: 75%;
+  margin-left: 100px;
+  margin-bottom: 30px;
+  display: inline-block;
+  color: black;
+  white-space: pre-line; /* 改行を反映する */
+  /* background-color: aqua; */
+}
+
+.scroll-view {
+  width: 100%; /* スクロールビューの幅 */
+  height: 100vh;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: scroll; /* 横方向のスクロールバーを表示 */
+  overflow-y: hidden;
+  align-items: center;
+  display: flex;
+}
+
+.scroll-view-left {
+  width: 100%; /* スクロールビューの幅 */
+  height: 100vh;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: scroll; /* 横方向のスクロールバーを表示 */
+  overflow-y: hidden;
+  align-items: center;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.scroll-view-down {
+  width: 100%;
+  height: 100vh; /* ビューポートの高さに設定 */
+  overflow-y: auto; /* コンテンツがコンテナからはみ出る場合にスクロールバーを表示 */
+  display: flex;
+  flex-direction: column; /* 子要素を縦方向に並べる */
+  align-items: center;
+} 
+  
+  /* ページのスタイル */
+  .page {
+    width: 75vw;
+    height: 100%;
+    flex-shrink: 0; /* 画像を横に並べる際に縮小させない */
+    flex-grow: 0; /* 親要素の大きさに合わせない */
+  }
+
+  .page2 {
+    /* max-width: 600px; */
+    width: 100%;
+    /* height: 75vw; */
+    flex-shrink: 0; /* 画像を横に並べる際に縮小させない */
+    flex-grow: 0; /* 親要素の大きさに合わせない */
+  }
+
+  .no-scroll {
+    overflow: hidden;
+  }
+
+
+.cell{
+    border-bottom: 0.2px solid #333;
+    position:relative;
+    /* padding-bottom: 50px; */
+    /* z-index: 0; */
+} 
+
+.bluecell {
+  background-color: #1564bf; /* 明るい青 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+  color: #fff;
+}
+
+.lightbluecell {
+
+  background-color: #00e5ff; /* 薄い青緑 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+}
+
+.greenishcell {
+
+  background-color: #1de9b6; /* 明るい緑 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+}
+
+.yellowcell {
+  background-color:#ffca28; /* 明るい黄色 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+}
+
+.orangeishcell {
+
+  background-color: #f57c00; /* オレンジがかった黄色 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+  color: #fff;
+}
+
+.magenta{
+  background-color: #e91e63; /* 明るい赤 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+  color: #fff;
+}
+
+.redcell {
+
+  background-color: #e62117; /* 明るい赤 */
+  border-radius: 10px;
+  margin: 10px;
+  padding-bottom: 20px;
+  color: #fff;
+}
+
+.summarycell{
+  border-bottom: 0.2px solid #333;
+} 
+
+.summarycell:hover{
+  opacity: 0.8;
+} 
+
+.cancelsubscriptioncell{
+  position: relative;
+  border-bottom: 0.2px solid #333;
+}
+
+.cancelsubscriptioncell:hover{
+  opacity: 0.7;
+}
+
+textarea {
+  box-sizing: border-box;
+  overflow: hidden; /* スクロールバーを隠す */
+  resize: none; /* ユーザーによるリサイズを無効にする */
+}
+
+
+/* #content3 .cell:nth-child(1){
+  border-top: 0.2px solid #333;
+  margin-top: 30px;
+}
+
+#content3{
+  width: 100%;
+  height: 100%;
+  position: relative;
+} */
+/* 
+#content7{
+  padding-top: 20px;
+} */
+
+
+.videoclass {
+  width: 100%; /* 幅を親要素に合わせる */
+  height: 100%; /* 高さを親要素に合わせる */
+  object-fit: contain; /* 画像のアスペクト比を保ったまま、親要素に収める */
+  margin-bottom: 10px;
+}
+
+.imageclass {
+  width: 100%; /* 幅を親要素に合わせる */
+  height: 100%; /* 高さを親要素に合わせる */
+  object-fit: contain; /* 画像のアスペクト比を保ったまま、親要素に収める */
+}
+
+.videoclass{
+  width: 100%; /* 幅を親要素に合わせる */
+  height: 100%; /* 高さを親要素に合わせる */
+  object-fit: contain; /* 画像のアスペクト比を保ったまま、親要素に収める */
+}
+
+.image-input {
+  display: flex;
+  align-items: center;
+  color: black;
+  margin-left: 9%;
+  margin-top: 30px;
+}
+
+.image-input .serchimg {
+  width: var(--serchinputheight); /* 画像のサイズを適宜調整してください */
+  height: var(--serchinputheight);
+  padding:0px;
+  margin-right: -1px;
+  border-radius: calc(var(--serchinputheight)/2) 0px 0px calc(var(--serchinputheight)/2);
+  background-color: rgb(60, 56, 56);
+}
+
+.image-input .serchinput {
+  width: 82%;
+  height: var(--serchinputheight);
+  padding: 0;
+  margin-right: 10px;
+  border-radius: 0px var(--serchinputborderradius) var(--serchinputborderradius) 0px;
+  text-indent: 10px;
+  color: black;
+  border: none;
+  box-shadow: none; 
+  background-color: rgb(60, 56, 56);
+  font-size: var(--profilenamefontsize);
+}
+
+
+input:focus {
+  outline: none; 
+}
+
+.multiple-choice {
+  z-index: 2000;
+  position: absolute;
+  background-color:  rgb(255, 255, 255,1);
+  width: var(--multiple-choicewidth);
+  /* height: auto; */
+  min-height: 30px;
+  border-radius: 15px;
+  text-align: center;
+  
+}
+
+.deletebutton{
+  font-size: var(--detailtext);
+  border-radius: 10px;
+  display: block;
+  width: 100%;
+  height: var(--deletebuttonheight);
+  border: none;
+  background-color: rgb(255, 255, 255,1);
+  text-align: center;
+  color: #000;
+
+}
+
+.deletebutton:hover{
+  opacity: 0.3;
+}
+
+#deletebutton2{
+  border-bottom: 0.2px rgba(50, 50, 50, 1) solid;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  color: #000;
+}
+
+#deletebutton3{
+  color: #000;
+  border-bottom: 0.2px rgba(50, 50, 50, 1) solid;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  color: #000;
+}
+
+.nomember{
+  color: black;
+  display: flex;
+  
+  text-align: center;
+  height: 500px;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--profilenamefontsize);
+}
+
+.tiercontainer{
+  display: flex;
+  gap: 40px;
+  align-items: left; /* 中央に配置 */
+  /* justify-content: center; */
+  margin-top: 10px;
+  /* margin-bottom: 10px; */
+  margin-left: 30px;
+}
+
+/* .subscriptionsquare{
+  border-color: yellow !important;
+} */
+
+.square {
+  width: var(--squarewidth);
+  height: var(--squareheight);
+  background-color: rgb(200, 200, 200);
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: space-between;
+  padding: 10px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  
+}
+
+.square .label {
+  align-self: flex-start;
+  font-size: var(--profilenamefontsize);
+}
+
+.amount {
+  align-self: flex-end;
+  width: var(--squarewidth);
+  font-size: var(--profilenamefontsize);
+  white-space: nowrap; 
+}
+
+.selected {
+  background-color: black;
+  border: 2px solid black;
+  padding: 8px;
+}
+
+.editsave{
+  margin: auto 0;
+  margin-left: auto;
+  margin-right: 30px;
+  font-size: 16px;
+  border:none;
+  background-color: transparent;
+  font-size: var(--topfontsize);
+  
+  color: var(--pccolor);
+}
+
+.editsave:hover{
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.editprofileimg{
+  margin: 30px auto 30px auto;
+  width: var(--editprofileimgwidth);
+  height: var(--editprofileimgwidth);
+  border-radius: var(--editprofileimgborderradius);
+  background-color: #cccccc;
+  display: block; 
+}
+
+.editnamefield{
+  width: calc(100% - 40px);
+  margin-left: 20px;
+  margin-top: 10px;
+  height: 2em;
+  font-size: var(--profilenamefontsize);
+  filter: none;
+  border-radius: var(--pcborderradius);
+  /* border: 0.4px solid rgb(158, 153, 153);
+   */
+  border: var(--pcborder);
+  box-shadow: none;
+  padding: 7px;
+  
+  /* padding: 7px; */
+  resize: none; 
+  background-color: var(--pcbackgroundcolor);
+  color: var(--pccolor);
+  outline: none;
+}
+
+.editnamefield2{
+  width: calc(100% - 40px - 50px);
+  margin-left: 20px;
+  margin-top: 10px;
+  height: 1.5em;
+  font-size: var(--profilenamefontsize);
+  filter: none;
+  border-radius: var(--pcborderradius);
+  /* border: 0.4px solid rgb(158, 153, 153);
+   */
+  border: var(--pcborder);
+  border-bottom: #a8a8a8 1px solid;
+  box-shadow: none;
+  padding-top: 7px;
+  padding-left: 5px;
+  resize: none; 
+  background-color: var(--pcbackgroundcolor);
+  color: var(--pccolor);
+  outline: none;
+}
+
+.editwhatiamfield{
+  width: calc(100% - 40px);
+  margin-left: 20px;
+  margin-top: 10px;
+  height: 6em;
+  font-size: var(--detailtext);
+  filter: none;
+  border-radius: 10px;
+  /* border: 0.4px solid rgb(158, 153, 153); */
+  border: var(--pcborder);
+  /* border-bottom: #a8a8a8 1px solid; */
+  box-shadow: none;
+  padding-top: 7px;
+  padding-left: 5px;
+  resize: none; 
+  background-color: var(--pcbackgroundcolor);
+  color: var(--pccolor);
+  outline: none;
+}
+
+.firsttext3{
+  font-size: smaller;
+  margin-left: 30px;
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: var(--profilenamefontsize);
+  
+  color: var(--pccolor);
+  outline: none;
+}
+
+.firsttext3:nth-child(0){
+  margin-top: 20px;
+}
+
+#cropper-container {
+  width: 100%;
+  height: 100%;
+  /* margin: 0 auto; */
+  /* border-radius: 50%;  */
+  overflow: hidden;
+}
+
+#cropconbuttontainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%; /* 親要素に合わせて全体の幅を取る */
+  margin: 10px; /* 左右の余白を設定 */
+}
+
+#cropButton,
+#cropButton2 {
+  margin: auto 20px;
+  padding: 10px;
+  font-size: 16px; /* テキストサイズを調整 */
+  border: none; /* ボーダーを削除 */
+  background-color: transparent; /* 背景色を透明に */
+  cursor: pointer; /* マウスカーソルをポインターに変更 */
+}
+
+#cropButton2 {
+  margin-right: 40px;
+}
+
+
+.cloptopview{
+  width: 100%;
+  height: 50px;
+  align-items: center;
+  border-bottom: 0.2px solid rgb(158, 153, 153);
+}
+
+.overlay4 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confarmcontainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  width: var(--confarmwidth);
+  height: var(--confarmheight);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+}
+
+.confarmcontainer3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  width: var(--confarmwidth2);
+  height: var(--confarmheight2);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+}
+
+.confarmcontainer4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  width: var(--confarmwidth2);
+  height: var(--confarmheight4);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+}
+
+
+.comfarmtitle{
+  margin: var(--confarmtitlemargin);
+  font-size: var(--profilenamefontsize);
+}
+
+.confarmbuttomcontainer {
+  display: flex;
+  width: 100%;
+  margin-top: auto; 
+  justify-content:center;
+}
+
+
+.confarmbutton {
+  border-top: #000 solid 0.2px;
+  width: 50%;
+  padding-top: var(--confarmbuttonpadding);
+  height: var(--confarmbuttonheight);
+  flex: 1;
+  margin-top: auto;
+  text-align: center;
+  font-size: var(--profilenamefontsize);
+}
+
+.confarmbutton:hover{
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.confarmbutton:nth-child(1){
+  border-right: #000 solid 0.2px;
+}
+
+/* lebelcontainer を親要素の右下に配置する */
+.lebelcontainer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.likebutton:hover{
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* currenttext と nexttext を横に配置する */
+.currenttext,
+.nexttext {
+  color: black;
+  display: inline-block;
+  margin-right: 20px; /* 必要に応じて間隔を調整 */
+  /*  */
+  font-weight: 300;
+  font-size: var(--profilenamefontsize);
+  color: #fff;
+}
+
+
+
+.signIncontainer {
+  margin-top: 100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--signincontainerwidth);
+  height: var(--signincontainerheight);
+  padding-bottom: 40px;
+  /* background-color: #f0f0f0; */
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: var(--profilenamefontsizemarge);
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.formlabel {
+  display: block;
+  font-weight: 400;
+  /* font-size: var(--profilenamefontsizesmall); */
+  font-size: var(--profilenamefontsizesmaler);
+  font-weight: lighter;
+  margin-bottom: 5px;
+}
+
+input[type="email"],
+input[type="password"] {
+  margin: auto 0;
+  width: var(--signininputwidth);
+  height: var(--signininputheight);
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size:medium;
+  
+  
+  
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+  font-size: var(--profilenamefontsizesmaler); /* ここでフォントサイズを変更 */
+  color: #9f9f9f; /* プレースホルダーのテキストの色も変更できます */
+}
+
+.signinbutton {
+  width: var(--signininputwidth);
+  height: var(--signininputheight);
+  padding: 10px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: medium;
+  margin-top: 50px;
+}
+
+.signinbutton:hover {
+  opacity: 0.7;
+}
+
+#googleSignInButton {
+  width: var(--signininputwidth);
+  height: var(--signininputheight);
+  background: #fff; /* Google の青色 */
+  color: black;
+  border: #aaa solid 0.2px;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#googleSignInButton img {
+  margin-right: 10px; /* Google ロゴの余白 */
+}
+
+p {
+  width: var(--signininputwidth);
+  text-align: left;
+  margin-top: 10px;
+  font-size: var(--profilenamefontsizesmall);
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.signinerror1{
+  width: 250px;
+  font-size: small;
+  overflow-wrap: break-word;
+}
+
+.signinerror2{
+  width: 250px;
+  font-size: small;
+  overflow-wrap: break-word;
+}
+
+.EULAcontainer {
+  margin-top: 100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--EULAcontainerwidth);
+  /* width: 100%; */
+  height: 100%;
+  padding-bottom: 50px;
+  /* background-color: #f0f0f0; */
+}
+
+.EULAtitle {
+  font-size: var(--EULAtitlefontsize);
+  margin-bottom: 20px;
+}
+
+.EULAcontent {
+  width: var(--EULAcontentwidth);
+  height: var(--EULAcontentheight);
+  max-height: var(--EULAcontentheight);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font-size: var(--profilenamefontsize);
+}
+
+.EULAbuttons {
+  margin-top: 20px;
+}
+
+.EULAButton {
+  width: var(--EULAButtonwidth);
+  height: var(--EULAButtonheight);
+  margin: var(--EULAButtonmargin) var(--EULAButtonmargin2);
+  font-size: var(--EULAfontsize);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.agree {
+  background-color: #ececec;
+  color: black;
+}
+
+.agree:hover{
+  opacity: 0.7;
+}
+
+.disagree {
+  background-color: #ececec;
+  color: black;
+}
+
+.disagree:hover{
+  opacity: 0.7;
+}
+
+.mailsendcontainer {
+  margin-top: 100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--mailsendcontainerwidth);
+  height: var(--mailsendcontainerheight);
+  padding-bottom: 130px;
+  /* background-color: #f0f0f0; */
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+.mailsendmessage {
+  font-size: var(--mailsendmessagefontsize);
+  margin-bottom: 20px;
+}
+
+.mailsendsub-message {
+  font-size: var(--profilenamefontsizesmall);
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.mailsendbutton-container {
+  margin-top: 20px;
+}
+
+.resend-button {
+  padding: 10px 20px;
+  font-size: var(--resend-button);
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.resend-button:hover {
+  opacity: 0.7;
+}
+
+.gologin{
+  color: #007bff;
+  font-size: small;
+  padding: 0;
+  padding-bottom: -4px;
+  font-size: var(--profilenamefontsizesmall);
+}
+
+.gologin:hover{
+  border-bottom: 1px solid #007bff;
+  cursor: pointer;
+}
+
+.backSignin {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  color:#333;
+  font-size: var(--profilenamefontsizesmall);
+}
+
+.backSignin:hover{
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.logIncontainer {
+  position: relative;
+  margin-top: 100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width:  var(--signincontainerwidth);
+  height:  var(--logincontainerheight);
+  padding-bottom: var(--loginpaddingbottom);
+  /* background-color: #f0f0f0; */
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--main-color);
+  border-bottom: #333 solid 0.2px;
+  color: black;
+  z-index: 1000;
+}
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: -400px;
+  width: 495px;
+  height: 100%;
+  background-color: var(--main-color);
+  z-index: 2000;
+  transition: left 0.3s;
+  border-right: #333 solid 0.2px;
+}
+
+.side-nav2 {
+  position: fixed;
+  top: 0;
+  left: 601px;
+  width: 400px;
+  height: 100%;
+  background-color: var(--main-color);
+  z-index: 2000;
+  transition: left 0.3s;
+  border-left: #333 solid 0.2px;
+}
+
+
+.open-nav-btn {
+  height: 50px;
+  width: 50px;
+  margin-left: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 25px;
+  background-color: transparent;
+  background-color: #a8a8a8;
+  color: black;
+  border: none;
+  cursor: pointer;
+}
+
+.left-panel-mobile{
+  margin-right: 50px;
+} 
+
+/* .right-panel-mobile{
+  margin-left: 50px;
+}  */
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  background-color: var(--main-color);
+  color: black;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  border-top: #333 solid 0.2px;
+
+}
+.bottom-bar button {
+  height: 50px;
+  width: auto;
+  padding: 0 40px;
+  margin-top: 10px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+.bottom-bar button img {
+  height: 100%;
+}
+
+/* .bottom-bar button:nth-child(2){
+  height: 45px;
+} */
+
+.ajustment{
+  display: block;
+  height: 60px;
+  width: 100%;
+}
+
+.ajustment2{
+  display: block;
+  height: 75px;
+  width: 100%;
+}
+
+.floating-btn {
+  width: 40px;
+  height: 40px;
+  padding: 20px;
+  background-color: #66b0ff;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  z-index: 1500;
+}
+
+.identitylink:hover{
+  text-decoration: none;
+}
+
+@media (max-width: 610px) {
+  .content {
+      border-left: none;
+      border-right: none;
+  }
+}
+
+.sideimage{
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+  color: black;
+
+}
+
+.mainbuttonright{
+  margin-top: 10px;
+  height: 40px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.sideprofileimage{
+  margin-left: 35px;
+  margin-top: 80px;
+  background-color: #a8a8a8;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+}
+
+.sidename{
+  margin-left: 30px;
+  position: relative;
+  top: 95px;
+  color: black;
+  display: inline-block;
+  font-size: 24px;
+  vertical-align: top;
+  
+}
+
+.sidefollow{
+  color:#a8a8a8;
+  font-size: 22px;
+  margin-top: 30px;
+  margin-left: 35px;
+  
+}
+
+.sidecoin{
+  color:#a8a8a8;
+  font-size: 22px;
+  margin-top: 10px;
+  margin-left: 35px;
+  
+
+}
+
+.sideprofit{
+  color:#a8a8a8;
+  font-size: 18px;
+  margin-top: 10px;
+  margin-left: 50px;
+  
+
+}
+
+
+.extra-scroll {
+  height: 100px; /* 追加のスクロール領域の高さを設定 */
+}
+
+.comfarmflex3{
+  display: flex;
+  width: 100%;
+  height: 50%;
+}
+
+
+
+.comfarmthumbnail3{
+  width: var(--confarmthumbnail3width);
+  height: calc(var(--confarmthumbnail3width)*9/16);
+  margin: 30px 30px 0px 30px;
+
+}
+
+.comfarmthumbnail4{
+  width: var(--confarmthumbnail4width);
+  height: calc(var(--confarmthumbnail4width)*4/3);
+  margin: 30px 30px 0px 30px;
+
+}
+
+.comfarmtitle3{
+  width:var(--confarmthumbnail3width);
+  height: calc(var(--confarmthumbnail3width)*9/16);
+  vertical-align: center; /* 中央揃えに配置 */
+  white-space: wrap; /* テキストの折り返しを禁止 */
+  overflow:hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  /*  */
+  margin: var(--comfarmtitle3margin);
+  font-size: var(--profilenamefontsize);
+
+}
+
+.comfarmtitle4{
+  width:var(--confarmtitle4width);
+  height: calc(var(--confarmthumbnail4width)*4/3);
+  vertical-align: center; /* 中央揃えに配置 */
+  white-space: wrap; /* テキストの折り返しを禁止 */
+  overflow:hidden; /* オーバーフローを隠す */
+  text-overflow: ellipsis; /* テキストを省略表示する */
+  /*  */
+  margin: var(--comfarmtitle4margin);
+  font-size: var(--profilenamefontsize);
+
+}
+
+.cointext{
+  font-size: var(--profilenamefontsize);
+  display: inline;
+  color: #fff;
+  
+}
+
+.comfarmdetail3{
+  font-size: var(--profilenamefontsize);
+}
+
+.comfarmdetail4{
+  font-size: var(--profilenamefontsize);
+}
+
+.comfarmdetail3-3{
+  color: red;
+}
+
+.comfarmdetail4-3{
+  color: red;
+}
+
+.comfarmdetail4-1{
+  margin-top: 40px;
+}
+
+.nomember5{
+  height: auto;
+  text-align: center;
+}
+
+.custom-radio {
+  display: inline-block;
+  cursor: pointer;
+  margin-right: 10px; /* ボックス間の間隔を設定 */
+}
+
+/* ラジオボックスの非表示 */
+.custom-radio input[type="radio"] {
+  display: none;
+}
+
+/* ボックスのスタイル */
+.custom-radio-label {
+  display: inline-block;
+  width: 100px; /* ボックスの幅 */
+  height: 50px; /* ボックスの高さ */
+  border-radius: 5px;
+  border: 2px solid #ccc; /* 枠線 */
+  text-align: center;
+  line-height: 50px; /* テキストの垂直中央揃え */
+  transition: background-color 0.3s ease;
+  
+  font-size: var(--profilenamefontsize);
+}
+
+.custom-radio-label2{
+  display: inline-block;
+  width: 200px; /* ボックスの幅 */
+  height: 50px; /* ボックスの高さ */
+  border-radius: 5px;
+  border: 2px solid #ccc; /* 枠線 */
+  text-align: center;
+  line-height: 50px; /* テキストの垂直中央揃え */
+  transition: background-color 0.3s ease;
+  
+  font-size: var(--profilenamefontsize);
+}
+
+/* ラジオボックスが選択された時のスタイル */
+.custom-radio input[type="radio"]:checked + .custom-radio-label {
+  background-color: #ffffff; /* 選択時の背景色 */
+  color: #000; /* 選択時のテキスト色 */
+  border: none;
+}
+
+.custom-radio input[type="radio"]:checked + .custom-radio-label2{
+  background-color: #ffffff; /* 選択時の背景色 */
+  color: #000; /* 選択時のテキスト色 */
+  border: none;
+}
+
+
+
+
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: WHITE;
+  background-image: none;
+  border: 1px solid #747775;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Roboto', arial, sans-serif;
+  font-size: var(--profilenamefontsizesmaler);
+  height: 40px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 12px;
+  position: relative;
+  text-align: center;
+  -webkit-transition: background-color .218s, border-color .218s, box-shadow .218s;
+  transition: background-color .218s, border-color .218s, box-shadow .218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: var(--signininputwidth);
+  height: var(--signininputheight);
+  max-width: 400px;
+  min-width: min-content;
+}
+
+.backgroud_black{
+  background-color: #000;
+  color: #fff;
+}
+
+.gsi-material-button{
+  margin-bottom: 20px;
+}
+
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 12px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button-icon img {
+  height: 24px; /* または任意のサイズ */
+  margin-right: 8px; /* アイコンとテキストの間にスペースを追加 */
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  -webkit-align-items: center;
+  align-items: center;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  -webkit-flex-grow: 1;
+  flex-grow: 1;
+  font-family: 'Roboto', arial, sans-serif;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  -webkit-transition: opacity .218s;
+  transition: opacity .218s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:disabled .gsi-material-button-contents {
+  opacity: 38%;
+}
+
+.gsi-material-button:disabled .gsi-material-button-icon {
+  opacity: 38%;
+}
+
+.gsi-material-button:not(:disabled):active .gsi-material-button-state, 
+.gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 12%;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  -webkit-box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .30), 0 1px 3px 1px rgba(60, 64, 67, .15);
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .30), 0 1px 3px 1px rgba(60, 64, 67, .15);
+}
+
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 8%;
+}

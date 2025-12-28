@@ -1,0 +1,14 @@
+
+.alertform{
+    border: 0.5px solid red;
+    border-radius: 5px;
+}
+
+.alertform:hover{
+    border: 0.5px solid red;
+    border-radius: 5px;
+}
+
+.hidden{
+    display: none;
+}

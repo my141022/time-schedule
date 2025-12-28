@@ -1,0 +1,7 @@
+{
+  "require": {
+    "square/connect": "2.3.*",
+    "square/square": "^36.0",
+    "ramsey/uuid": "^4.7"
+  }
+}
